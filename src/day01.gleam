@@ -2,26 +2,28 @@ import gleam/dict
 import gleam/int
 import gleam/io
 import gleam/list
-import gleam/result
+import gleam/option.{type Option, None, Some}
 import gleam/string
 import simplifile.{read}
 
+fn increment(x: Option(Int)) -> Int {
+  case x {
+    Some(i) -> i + 1
+    None -> 1
+  }
+}
+
 pub fn main() -> Nil {
-  let ids =
-    case read(from: "input.csv") {
-      Ok(file) -> file
-      Error(_) -> panic as "Could not read file"
-    }
+  let assert Ok(input) = read(from: "inputs/day01.csv") as "Could not read file"
+  let assert Ok(ids) =
+    input
+    |> string.trim
     |> string.split(on: "\n")
-    |> list.map(with: fn(s) { int.parse(s) |> result.unwrap(0) })
+    |> list.try_map(with: int.parse)
 
   let id_frequencies =
     list.fold(over: ids, from: dict.new(), with: fn(acc, a) {
-      let count = case dict.get(acc, a) {
-        Ok(c) -> c
-        Error(_) -> 0
-      }
-      dict.insert(into: acc, for: a, insert: count + 1)
+      dict.upsert(acc, a, increment)
     })
 
   let sorted_ids =

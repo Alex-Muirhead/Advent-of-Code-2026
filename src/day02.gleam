@@ -29,7 +29,7 @@ fn walk_instr(current: Int, next: String) -> Int {
 }
 
 pub fn main() -> Nil {
-  let assert Ok(input) = read(from: "input.txt") as "Could not read file"
+  let assert Ok(input) = read(from: "inputs/day02.txt") as "Could not read file"
   let instructions = input |> string.trim() |> string.split("")
 
   let answer_1 = instructions |> list.fold(from: 0, with: walk_instr)
