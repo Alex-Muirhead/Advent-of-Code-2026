@@ -1,8 +1,6 @@
-import gleam/dict
 import gleam/int
 import gleam/io
 import gleam/list
-import gleam/order
 import gleam/string
 import simplifile.{read}
 
@@ -19,12 +17,15 @@ fn walk_instr(current: Int, next: String) -> Int {
   // Floor division
   let loops = current / 6
   let step = current % 6
-  let assert Ok(position) = dict.from_list(pattern) |> dict.get(next)
+  let assert Ok(position) = list.key_find(pattern, next)
   position
   + 6
-  * case int.compare(position, with: step) {
-    order.Gt -> loops
-    _ -> loops + 1
+  * {
+    loops
+    + case { position <= step } {
+      True -> 1
+      False -> 0
+    }
   }
 }
 
