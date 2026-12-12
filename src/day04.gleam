@@ -86,7 +86,11 @@ pub fn check_barcode(barcode: String, instr_len: Int) -> String {
 pub fn main() -> Nil {
   let assert Ok(input) = read(from: "inputs/day04.txt") as "Could not read file"
 
-  let barcodes = input |> string.trim() |> string.split("\n")
+  let barcodes =
+    input
+    |> string.trim()
+    |> string.split("\n")
+
   let assert Ok(instr_lengths) =
     barcodes
     |> list.map(check_barcode(_, 1))
@@ -94,4 +98,10 @@ pub fn main() -> Nil {
     |> list.reduce(fn(acc, x) { acc + x })
 
   io.println("Answer 1: " <> int.to_string(instr_lengths))
+
+  let giant_barcode =
+    input |> string.trim() |> string.replace(each: "\n", with: "")
+  let giant_instr = giant_barcode |> check_barcode(1)
+
+  io.println("Answer 2: " <> int.to_string(string.length(giant_instr)))
 }
