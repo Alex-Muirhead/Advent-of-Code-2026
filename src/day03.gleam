@@ -1,23 +1,22 @@
 import gleam/dict
 import gleam/int
 import gleam/io
-import gleam/list
-import gleam/list as gleamlist
+import gleam/list.{filter, index_map, unzip}
 import gleam/option
 import gleam/result
 import gleam/string
 import simplifile.{read}
 
 fn enumerate(list: List(a)) -> List(#(a, Int)) {
-  list |> gleamlist.index_map(with: fn(elem, n) { #(elem, n) })
+  list |> index_map(with: fn(elem, n) { #(elem, n) })
 }
 
 fn where(list: List(a), keeping predicate: fn(a) -> Bool) -> List(Int) {
   let #(_, indicies) =
     list
     |> enumerate
-    |> gleamlist.filter(keeping: fn(tup) { predicate(tup.0) })
-    |> gleamlist.unzip()
+    |> filter(keeping: fn(tup) { predicate(tup.0) })
+    |> unzip()
   indicies
 }
 
